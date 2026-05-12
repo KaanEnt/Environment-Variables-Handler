@@ -1,0 +1,28 @@
+{
+  "name": "environment-variables-handler",
+  "version": "0.1.0",
+  "description": "Keychain-backed environment variable launcher for AI and MCP workflows.",
+  "type": "module",
+  "private": false,
+  "bin": {
+    "secret-env": "./bin/secret-env.mjs",
+    "secret-set": "./bin/secret-set.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check bin/secret-env.mjs && node --check bin/secret-set.mjs && node scripts/audit-public.mjs",
+    "audit:public": "node scripts/audit-public.mjs"
+  },
+  "keywords": [
+    "environment-variables",
+    "secrets",
+    "keychain",
+    "mcp",
+    "ai-tools",
+    "cursor"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  }
+}

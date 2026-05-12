@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "profiles": {
+    "exa": {
+      "description": "Exa API credentials.",
+      "env": {
+        "EXA_API_KEY": {
+          "service": "cursor-secret:exa",
+          "account": "EXA_API_KEY"
+        }
+      }
+    },
+    "mcp-gmail": {
+      "description": "Gmail MCP paths. This profile contains no secret values.",
+      "env": {
+        "GMAIL_OAUTH_PATH": {
+          "value": "~/.gmail-mcp/oauth2.keys.json"
+        },
+        "GMAIL_TOKENS_PATH": {
+          "value": "~/.gmail-mcp/tokens.json"
+        }
+      }
+    },
+    "clay": {
+      "description": "Clay accepts either bearer token auth or cookie auth.",
+      "requireAny": [["CLAY_API_KEY", "CLAY_COOKIE"]],
+      "env": {
+        "CLAY_API_KEY": {
+          "service": "cursor-secret:clay",
+          "account": "CLAY_API_KEY",
+          "optional": true
+        },
+        "CLAY_COOKIE": {
+          "service": "cursor-secret:clay",
+          "account": "CLAY_COOKIE",
+          "optional": true
+        },
+        "CLAY_BASE_URL": {
+          "value": "https://api.clay.com"
+        }
+      }
+    }
+  }
+}

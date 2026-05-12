@@ -1,0 +1,16 @@
+node_modules/
+npm-debug.log*
+.DS_Store
+.claude/
+.cursor/
+.specstory/
+.cursorindexingignore
+
+# Local registries can include personal service names. Commit examples instead.
+.secret-env/
+registry.json
+*.local.json
+
+# Test artifacts
+.tmp/
+coverage/

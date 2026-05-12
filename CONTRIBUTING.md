@@ -1,6 +1,6 @@
 # Contributing
 
-Contributions are welcome if they preserve the core invariant: secret values must not be printed, committed, or passed through model-readable configuration.
+Contributions are welcome if they preserve the core invariant: secret values must not be printed, committed, or passed through configuration that models can read.
 
 Before opening a pull request:
 

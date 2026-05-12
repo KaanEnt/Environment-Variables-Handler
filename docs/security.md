@@ -1,6 +1,6 @@
 # Security Notes
 
-This project is for keeping secrets out of model context and source-controlled configuration. It is not a sandbox, vault replacement, or malware defense system.
+This project keeps secrets out of model context and source controlled configuration. It is not a sandbox, vault replacement, or malware defense system.
 
 ## Protects Against
 
@@ -16,7 +16,7 @@ This project is for keeping secrets out of model context and source-controlled c
 - malware on your machine
 - terminal scrollback that already contains a pasted secret
 - a compromised macOS user account
-- APIs that log credentials server-side
+- APIs that log credentials on the server
 
 ## Recommended Use
 
@@ -25,21 +25,21 @@ Use separate profiles for separate tools. A newsletter script should not receive
 Prefer:
 
 ```bash
-secret-env --profile exa -- node search-worker.mjs
+secret-env --profile exa -- node searchWorker.mjs
 ```
 
 Over:
 
 ```bash
 source .env
-node search-worker.mjs
+node searchWorker.mjs
 ```
 
 The first command gives the child only what the selected profile allows. The second command usually exports everything into the shell session.
 
 ## Registry Safety
 
-The registry can be public if it contains only labels and non-secret literals. Review it before publishing. A service label such as `cursor-secret:exa` is fine. A real token, cookie, OAuth refresh token, or private key is not.
+The registry can be public if it contains only labels and literals that are not secrets. Review it before publishing. A service label such as `cursor-secret:exa` is fine. A real token, cookie, OAuth refresh token, or private key is not.
 
 Run:
 

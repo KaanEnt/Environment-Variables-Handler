@@ -16,4 +16,4 @@ Do not include real credentials in the report.
 
 ## Supported Versions
 
-This project is early-stage. Security fixes target the latest `main` branch until tagged releases are introduced.
+This project is early stage. Security fixes target the latest `main` branch until tagged releases are introduced.

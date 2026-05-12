@@ -29,7 +29,7 @@ The Keychain item stores the secret. The registry stores only:
 - Keychain service label
 - Keychain account label
 - optional flags
-- literal non-secret values
+- literal values that are not secrets
 
 ## Why Child Process Injection
 
@@ -40,7 +40,7 @@ Passing secrets to a child process keeps the raw value out of:
 - MCP JSON
 - agent rules
 - shell history, when using the interactive prompt
-- source-controlled registries
+- source controlled registries
 
 The target process still receives the variable in the normal `process.env` shape, so existing tools usually do not need code changes.
 
@@ -48,13 +48,13 @@ The target process still receives the variable in the normal `process.env` shape
 
 Resolution order for each profile entry:
 
-1. If `value` exists, expand `~` and inject it as a literal non-secret value.
+1. If `value` exists, expand `~` and inject it as a literal value that is not a secret.
 2. Otherwise, read `service` and `account` from macOS Keychain.
 3. If the entry is optional and missing, skip it.
 4. If `requireAny` is present, ensure at least one variable in each group resolved.
 
 ## Testability
 
-The scripts support `SECRET_ENV_SECURITY_BIN`, which points to a `security`-compatible executable. Tests use `test/fixtures/fake-security.mjs` instead of real Keychain access.
+The scripts support `SECRET_ENV_SECURITY_BIN`, which points to an executable compatible with `security`. Tests use `test/fixtures/fake-security.mjs` instead of real Keychain access.
 
 This keeps tests deterministic and avoids storing real credentials in CI.

@@ -9,7 +9,7 @@
     "secret-set": "./bin/secret-set.mjs"
   },
   "scripts": {
-    "test": "node --test",
+    "test": "node --test test/cli.test.mjs",
     "check": "node --check bin/secret-env.mjs && node --check bin/secret-set.mjs && node scripts/audit-public.mjs",
     "audit:public": "node scripts/audit-public.mjs"
   },

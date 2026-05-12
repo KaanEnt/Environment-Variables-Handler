@@ -144,6 +144,8 @@ Cursor or any MCP host can launch a server through the broker:
 
 The MCP server sees `process.env.EXA_API_KEY`. The host config does not contain the key.
 
+See [`examples/cursor-mcp.example.json`](examples/cursor-mcp.example.json) for a fuller host config shape.
+
 ## Security Model
 
 This tool is designed to stop secrets from entering LLM-visible context:
@@ -179,6 +181,7 @@ SECRET_ENV_SECURITY_BIN=/path/to/security-compatible-binary
 npm test
 npm run check
 npm run audit:public
+npm run stats
 ```
 
 Current project stats:

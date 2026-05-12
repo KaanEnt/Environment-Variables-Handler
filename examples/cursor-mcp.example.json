@@ -1,0 +1,24 @@
+{
+  "mcpServers": {
+    "exa-search": {
+      "command": "secret-env",
+      "args": [
+        "--profile",
+        "exa",
+        "--",
+        "node",
+        "/absolute/path/to/exa-mcp-server/dist/index.js"
+      ]
+    },
+    "gmail-tools": {
+      "command": "secret-env",
+      "args": [
+        "--profile",
+        "mcp-gmail",
+        "--",
+        "node",
+        "/absolute/path/to/gmail-mcp-server/dist/index.js"
+      ]
+    }
+  }
+}
